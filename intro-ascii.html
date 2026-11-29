@@ -152,6 +152,8 @@ addEventListener('keydown',e=>{
 v.addEventListener('loadedmetadata',fit);
 v.addEventListener('ended',()=>{
  ending=true;
+ // Never trap the visitor if a mobile media end event is lost.
+ setTimeout(()=>finish(),4500);
  if(hv.ended){setTimeout(()=>finish(),1800);return;}
  hv.play().catch(()=>finish());
 });

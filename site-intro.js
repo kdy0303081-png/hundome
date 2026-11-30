@@ -40,6 +40,17 @@
     else if(event.data.type==='error')finish(false);
     else if(event.data.type==='progress'&&Number.isFinite(event.data.progress))progress.style.transform=`scaleX(${Math.max(0,Math.min(1,event.data.progress))})`;
   }
+  const skip=document.createElement('button');
+  skip.type='button';skip.textContent='건너뛰기';skip.setAttribute('aria-label','인트로 건너뛰고 메인 화면으로 이동');
+  skip.style.cssText='position:absolute;right:max(4.2%,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;background:transparent;border:0;box-shadow:none;color:#dedede;font:14px/1.5 sans-serif;padding:12px 8px;min-height:44px;cursor:pointer';
+  skip.addEventListener('click',()=>{
+    if(finished)return;finished=true;clearTimeout(loadTimeout);remember();
+    window.removeEventListener('message',onMessage);
+    document.documentElement.classList.remove('intro-active','intro-revealing','intro-revealed');
+    overlay.hidden=true;frame.src='about:blank';main.inert=false;
+    document.getElementById('portrait')?.focus({preventScroll:true});
+  });
+  overlay.appendChild(skip);
   overlay.hidden=false;main.inert=true;
   window.addEventListener('message',onMessage);
   frame.addEventListener('error',()=>finish(false));
